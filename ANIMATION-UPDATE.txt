@@ -1,0 +1,31 @@
+MAHESA MULTICO - ANIMATION UPDATE
+
+The frontend animation has been updated with a premium corporate landing-page feel inspired by the reference website.
+
+Included effects:
+- Hero headline and supporting content entrance animation.
+- Scroll-triggered reveal for headings, paragraphs, cards, forms, and images.
+- Staggered reveal timing for grid content.
+- Subtle image zoom/settle reveal.
+- Gentle parallax movement on the Home hero background.
+- Thin scroll progress indicator at the top of the page.
+- Subtle card lift and shadow on hover.
+- Animated underline on desktop navigation links.
+- Reduced-motion accessibility support.
+
+No additional animation library was added. The effects use CSS and the browser IntersectionObserver API.
+
+Run locally:
+  cd frontend
+  npm install
+  npm start
+
+Production build:
+  npm run build
+
+Section-to-section transitions (latest update):
+- Each major section (Home, About Us, Services, Portfolio, Contact Us) now enters as a complete scene.
+- Sections fade in with a gentle upward movement, slight scale settle, and soft blur-to-clear transition.
+- The transition responds to scrolling in both directions, so sections can softly leave and re-enter the viewport.
+- A subtle gold gradient divider animates between the major sections.
+- The effect is softer on mobile and disabled for users who prefer reduced motion.
