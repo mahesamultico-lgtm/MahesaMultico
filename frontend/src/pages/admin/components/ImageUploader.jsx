@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { Image as ImageIcon, Upload, X } from "lucide-react";
 import Swal from "sweetalert2";
-import api from "../../../services/api";
+import api, { API_ORIGIN } from "../../../services/api";
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
 const ALERT_COLOR = "#a96549";
@@ -17,18 +17,10 @@ const showAlert = (icon, title, text) =>
   });
 
 const getImageUrl = (url) => {
-  if (!url) return "";
-
-  if (/^(https?:)?\/\//i.test(url)) {
-    return url;
-  }
-
-  const base = (
-    api.defaults.baseURL || "http://localhost:5000/api"
-  ).replace(/\/api\/?$/, "").replace(/\/$/, "");
-
-  return `${base}/${url.replace(/^\/+/, "")}`;
-};
+    if (!url) return "";
+    if (/^(https?:)?\/\//i.test(url)) return url;
+    return `${API_ORIGIN}/${url.replace(/^\/+/, "")}`;
+  };
 
 // Memeriksa signature asli file WEBP.
 const isValidWebP = async (file) => {

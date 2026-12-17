@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../services/api";
+import api, { API_ORIGIN } from "../services/api";
 
 import {
   ArrowRight,
@@ -37,10 +37,6 @@ const DEFAULT_HERO = {
 // ==========================================
 // API IMAGE CONFIGURATION
 // ==========================================
-
-const API_ORIGIN = (
-  api.defaults.baseURL || "http://localhost:5000/api"
-).replace(/\/api\/?$/, "");
 
 function getHeroImage(url) {
   if (!url) {

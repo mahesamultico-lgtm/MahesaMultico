@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API_URL = "http://localhost:5000/api";
+import { API_BASE_URL } from "../services/api";
 const initialForm = {
   type: "International Buyer", name: "", company: "", country: "",
   email: "", requirement: "", message: ""
@@ -23,7 +23,7 @@ export default function useInquiryForm() {
     setSent(false);
     setFormError("");
     try {
-      const response = await fetch(`${API_URL}/public/inquiries`, {
+      const response = await fetch(`${API_BASE_URL}/public/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

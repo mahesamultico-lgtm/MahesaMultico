@@ -1,25 +1,40 @@
+
+import { API_ORIGIN } from "../services/api";
+
 export function getImageUrl(imageUrl) {
   if (!imageUrl) return "";
-  if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
+
+  if (/^(https?:)?\/\//i.test(imageUrl)) {
+    return imageUrl;
+  }
 
   const normalizedPath = imageUrl.startsWith("/")
     ? imageUrl
     : `/${imageUrl}`;
 
-  return `http://localhost:5000${normalizedPath}`;
+  return `${API_ORIGIN}${normalizedPath}`;
 }
 
 export function getPartnershipFeatures(features) {
   if (Array.isArray(features)) {
-    return features.filter(Boolean).map((item) => String(item).trim()).filter(Boolean);
+    return features
+      .filter(Boolean)
+      .map((item) => String(item).trim())
+      .filter(Boolean);
   }
 
-  if (typeof features !== "string" || !features.trim()) return [];
+  if (typeof features !== "string" || !features.trim()) {
+    return [];
+  }
 
   try {
     const parsed = JSON.parse(features);
+
     if (Array.isArray(parsed)) {
-      return parsed.filter(Boolean).map((item) => String(item).trim()).filter(Boolean);
+      return parsed
+        .filter(Boolean)
+        .map((item) => String(item).trim())
+        .filter(Boolean);
     }
   } catch {
     // Teks biasa, bukan JSON.
@@ -32,5 +47,7 @@ export function getPartnershipFeatures(features) {
 }
 
 export function getPartnershipHref(target) {
-  return target && String(target).trim() ? String(target).trim() : "#contact";
+  return target && String(target).trim()
+    ? String(target).trim()
+    : "#contact";
 }
